@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategia Marketing 2026 · TeeCreAmo & DND Point Store</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #04051a;
+      --bg2: #080920;
+      --card: rgba(255,255,255,0.03);
+      --card-hover: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.08);
+      --border-glow: rgba(79,138,255,0.3);
+      --blue: #4f8aff;
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --muted2: #94a3b8;
+      --grad: linear-gradient(135deg, #4f8aff, #8b5cf6);
+      --grad2: linear-gradient(135deg, #10b981, #06b6d4);
+      --grad3: linear-gradient(135deg, #f59e0b, #ef4444);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(4,5,26,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted2);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--card-hover);
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section.full-w {
+      max-width: none;
+      padding: 0;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    h2 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .section-desc {
+      color: var(--muted2);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+      max-width: none;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79,138,255,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.10) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 40% at 10% 90%, rgba(6,182,212,0.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,138,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,138,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      animation: blobFloat 8s ease-in-out infinite;
+    }
+    .hero-blob-1 { width: 500px; height: 500px; background: #4f8aff; top: -100px; left: -100px; animation-delay: 0s; }
+    .hero-blob-2 { width: 400px; height: 400px; background: #8b5cf6; bottom: -50px; right: -50px; animation-delay: 3s; }
+    .hero-blob-3 { width: 300px; height: 300px; background: #06b6d4; top: 40%; left: 60%; animation-delay: 1.5s; }
+
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(20px,-20px) scale(1.05); }
+      66% { transform: translate(-10px,15px) scale(0.95); }
+    }
+
+    .hero-tag {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(79,138,255,0.1);
+      border: 1px solid rgba(79,138,255,0.25);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-tag .dot {
+      width: 7px; height: 7px;
+      background: var(--blue);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      position: relative;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-title .brand-1 { background: linear-gradient(135deg, #4f8aff, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-title .brand-2 { background: linear-gradient(135deg, #f59e0b, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-title .light { color: rgba(241,245,249,0.45); }
+
+    .hero-sub {
+      position: relative;
+      color: var(--muted2);
+      font-size: 1.15rem;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-meta {
+      position: relative;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted2);
+    }
+    .hero-meta-item strong { color: var(--text); }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .scroll-hint .arrow {
+      width: 20px; height: 28px;
+      border: 2px solid var(--muted);
+      border-radius: 10px;
+      position: relative;
+    }
+    .scroll-hint .arrow::after {
+      content: '';
+      position: absolute;
+      top: 5px; left: 50%;
+      transform: translateX(-50%);
+      width: 4px; height: 8px;
+      background: var(--muted);
+      border-radius: 2px;
+      animation: scrollAnim 2s infinite;
+    }
+    @keyframes scrollAnim {
+      0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ─── KPI CARDS ─── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+    .kpi-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(79,138,255,0.2);
+      transform: translateY(-2px);
+    }
+    .kpi-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+    .kpi-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted2);
+      font-weight: 500;
+    }
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ─── DUAL BRAND ─── */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 700px) { .dual-grid { grid-template-columns: 1fr; } }
+
+    .brand-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .brand-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .brand-card.dnd::before { background: var(--grad3); }
+    .brand-card.tee::before { background: var(--grad); }
+    .brand-card:hover { background: var(--card-hover); transform: translateY(-3px); }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .brand-badge.dnd { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+    .brand-badge.tee { background: rgba(79,138,255,0.12); color: var(--blue); border: 1px solid rgba(79,138,255,0.25); }
+    .brand-badge.priority { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.25); margin-left: 0.5rem; }
+
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .brand-desc { color: var(--muted2); font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.6; }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.75rem;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+    }
+    .stat-item .key { color: var(--muted2); }
+    .stat-item .val { font-weight: 600; }
+    .val.bad { color: var(--red); }
+    .val.ok { color: var(--amber); }
+    .val.good { color: var(--green); }
+
+    /* ─── SWOT ─── */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .swot-cell {
+      border-radius: 16px;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+    }
+    .swot-cell h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .swot-cell ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .swot-cell ul li {
+      font-size: 0.88rem;
+      color: var(--muted2);
+      padding-left: 1.25rem;
+      position: relative;
+      line-height: 1.5;
+    }
+    .swot-cell ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      font-size: 0.75rem;
+    }
+    .swot-s { background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.2); }
+    .swot-s h3 { color: var(--green); }
+    .swot-s ul li::before { color: var(--green); }
+    .swot-w { background: rgba(239,68,68,0.05); border-color: rgba(239,68,68,0.2); }
+    .swot-w h3 { color: var(--red); }
+    .swot-w ul li::before { color: var(--red); }
+    .swot-o { background: rgba(79,138,255,0.06); border-color: rgba(79,138,255,0.2); }
+    .swot-o h3 { color: var(--blue); }
+    .swot-o ul li::before { color: var(--blue); }
+    .swot-t { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.2); }
+    .swot-t h3 { color: var(--amber); }
+    .swot-t ul li::before { color: var(--amber); }
+
+    /* ─── ROADMAP ─── */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 800px) { .phases-grid { grid-template-columns: 1fr; } }
+
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .phase-card:hover { background: var(--card-hover); transform: translateY(-3px); }
+    .phase-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .phase-1::after { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    .phase-2::after { background: linear-gradient(90deg, var(--purple), var(--blue)); }
+    .phase-3::after { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+
+    .phase-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      opacity: 0.06;
+      position: absolute;
+      top: 1rem; right: 1.25rem;
+      line-height: 1;
+    }
+    .phase-badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .phase-1 .phase-badge { background: rgba(79,138,255,0.12); color: var(--blue); }
+    .phase-2 .phase-badge { background: rgba(139,92,246,0.12); color: var(--purple); }
+    .phase-3 .phase-badge { background: rgba(16,185,129,0.12); color: var(--green); }
+
+    .phase-period {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .phase-focus { color: var(--muted2); font-size: 0.82rem; margin-bottom: 1.25rem; }
+    .phase-actions { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .phase-actions li {
+      font-size: 0.85rem;
+      color: var(--muted2);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      line-height: 1.4;
+    }
+    .phase-actions li .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      margin-top: 0.45rem;
+      flex-shrink: 0;
+    }
+    .phase-1 .dot { background: var(--blue); }
+    .phase-2 .dot { background: var(--purple); }
+    .phase-3 .dot { background: var(--green); }
+
+    .phase-kpi {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .phase-kpi-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; font-weight: 600; }
+    .phase-kpi-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .kpi-chip {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted2);
+    }
+
+    /* ─── BUDGET ─── */
+    .budget-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-bottom: 1.5rem;
+    }
+    .budget-table th {
+      background: rgba(255,255,255,0.04);
+      padding: 0.85rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .budget-table th:first-child { border-radius: 12px 0 0 0; }
+    .budget-table th:last-child { border-radius: 0 12px 0 0; }
+    .budget-table td {
+      padding: 0.85rem 1.25rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .budget-table tr:last-child td:first-child { border-radius: 0 0 0 12px; }
+    .budget-table tr:last-child td:last-child { border-radius: 0 0 12px 0; }
+    .budget-table tr:last-child td { border-bottom: none; }
+    .budget-table tbody tr {
+      background: var(--card);
+      transition: background 0.2s;
+    }
+    .budget-table tbody tr:hover { background: var(--card-hover); }
+    .budget-table .total-row td {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .budget-table .total-row { border-top: 2px solid var(--border); }
+
+    .pill { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+    .pill-blue { background: rgba(79,138,255,0.15); color: var(--blue); }
+    .pill-purple { background: rgba(139,92,246,0.15); color: var(--purple); }
+    .pill-green { background: rgba(16,185,129,0.15); color: var(--green); }
+    .pill-amber { background: rgba(245,158,11,0.15); color: var(--amber); }
+
+    .notice {
+      background: rgba(79,138,255,0.07);
+      border: 1px solid rgba(79,138,255,0.2);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted2);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .notice .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* ─── SCENARIOS ─── */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 700px) { .scenario-grid { grid-template-columns: 1fr; } }
+
+    .scenario-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      background: var(--card);
+      transition: all 0.3s;
+    }
+    .scenario-card:hover { background: var(--card-hover); transform: translateY(-2px); }
+    .scenario-card.recommended {
+      border-color: rgba(79,138,255,0.4);
+      background: rgba(79,138,255,0.06);
+      position: relative;
+    }
+    .scenario-card.recommended::before {
+      content: 'SCENARIO BASE';
+      position: absolute;
+      top: -11px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    .scenario-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .scenario-name.conservative { color: var(--muted2); }
+    .scenario-name.realistic { color: var(--blue); }
+    .scenario-name.optimistic { color: var(--green); }
+
+    .scenario-orders {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .scenario-orders.conservative { color: var(--muted2); }
+    .scenario-orders.realistic { color: var(--blue); }
+    .scenario-orders.optimistic { color: var(--green); }
+
+    .scenario-period { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .scenario-metrics { display: flex; flex-direction: column; gap: 0.5rem; }
+    .scenario-metric { display: flex; justify-content: space-between; font-size: 0.83rem; }
+    .scenario-metric .sk { color: var(--muted2); }
+    .scenario-metric .sv { font-weight: 600; }
+
+    .chart-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1rem;
+    }
+    .chart-wrapper canvas { max-height: 320px; }
+
+    .disclaimer {
+      font-size: 0.77rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 0.75rem;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── PRICING ─── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 800px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.featured {
+      background: rgba(79,138,255,0.07);
+      border-color: rgba(79,138,255,0.4);
+      box-shadow: 0 0 40px rgba(79,138,255,0.1);
+    }
+    .featured-badge {
+      position: absolute;
+      top: -1px; right: 1.5rem;
+      background: var(--grad);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 0 0 10px 10px;
+      text-transform: uppercase;
+    }
+    .plan-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .plan-desc { font-size: 0.82rem; color: var(--muted2); margin-bottom: 1.5rem; }
+    .plan-price {
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    }
+    .plan-price .amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .plan-price .period { color: var(--muted2); font-size: 0.85rem; }
+    .plan-setup { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.75rem; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.75rem; }
+    .plan-features li {
+      font-size: 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      line-height: 1.4;
+    }
+    .plan-features li .chk {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .chk-yes { background: rgba(16,185,129,0.15); color: var(--green); }
+    .chk-plus { background: rgba(79,138,255,0.15); color: var(--blue); }
+
+    .plan-adv {
+      background: rgba(245,158,11,0.07);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: var(--amber);
+      margin-top: auto;
+    }
+    .plan-adv strong { display: block; margin-bottom: 0.2rem; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    .pricing-note {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* ─── RISKS ─── */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .risk-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.2s;
+    }
+    .risk-card:hover { background: var(--card-hover); }
+    .risk-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .risk-body {}
+    .risk-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .risk-desc { font-size: 0.82rem; color: var(--muted2); line-height: 1.5; margin-bottom: 0.5rem; }
+    .risk-mit { font-size: 0.78rem; color: var(--green); }
+    .risk-mit::before { content: '✓ Mitigazione: '; font-weight: 700; }
+    .risk-level {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 100px;
+      margin-bottom: 0.35rem;
+    }
+    .risk-high { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+    .risk-med { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+    .risk-low { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.25); }
+
+    /* ─── NEXT STEPS ─── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 700px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .step-card:hover { background: var(--card-hover); transform: translateY(-3px); }
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .step-title { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step-desc { font-size: 0.85rem; color: var(--muted2); }
+
+    /* ─── HIGHLIGHT BOX ─── */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(79,138,255,0.08), rgba(139,92,246,0.08));
+      border: 1px solid rgba(79,138,255,0.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .highlight-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .highlight-box p { color: var(--muted2); font-size: 0.95rem; max-width: 500px; margin: 0 auto 1.5rem; }
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .footer-sub { color: var(--muted); font-size: 0.82rem; }
+    .footer-meta { margin-top: 1.25rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .footer-meta span { font-size: 0.78rem; color: var(--muted); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* ─── MISC ─── */
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted2);
+      border: 1px solid var(--border);
+    }
+    .sep { margin: 4rem auto; }
+    @media (max-width: 600px) { .swot-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-brand">Lancio Marketing · Proposta Strategica</div>
+  <ul class="nav-links">
+    <li><a href="#analisi">Analisi</a></li>
+    <li><a href="#swot">SWOT</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#budget">Budget ADV</a></li>
+    <li><a href="#scenari">Scenari</a></li>
+    <li><a href="#proposta">Proposta</a></li>
+    <li><a href="#rischi">Rischi</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#about">Chi siamo</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero" class="full-w">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+
+  <div class="hero-tag">
+    <span class="dot"></span>
+    Documento riservato · Giugno 2026
+  </div>
+
+  <h1 class="hero-title">
+    <span class="brand-1">TeeCreAmo</span><br>
+    <span class="light">&</span> <span class="brand-2">DND Point Store</span><br>
+    Strategia di Crescita 2026
+  </h1>
+  <p class="hero-sub">
+    Analisi completa, piano d'azione a 12 mesi, budget ADV e proposta commerciale —
+    preparato da Lancio Marketing per Lina D'Anolfo.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">📅 <strong>Giugno 2026</strong></div>
+    <div class="hero-meta-item">🎯 <strong>Focus: TeeCreAmo</strong> → poi DND</div>
+    <div class="hero-meta-item">📍 <strong>Brugherio (MB), Italia</strong></div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="arrow"></div>
+    Scorri
+  </div>
+</section>
+
+<!-- ─── EXECUTIVE SUMMARY ─── -->
+<section id="sommario">
+  <div class="section-label">Situazione attuale</div>
+  <h2>Il punto di partenza: <span>cosa c'è da sapere</span></h2>
+  <p class="section-desc">
+    Questi sono i numeri reali di oggi. Il potenziale c'è — ma senza una strategia strutturata,
+    il rischio è continuare a investire senza risultati concreti.
+  </p>
+
+  <div class="kpi-grid fade-in">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(239,68,68,0.1)">🛒</div>
+      <div class="kpi-number" style="color:var(--red)">36</div>
+      <div class="kpi-label">ordini/anno su DND Point Store</div>
+      <div class="kpi-sub">Sito WordPress da €20.000 investiti</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(245,158,11,0.1)">📷</div>
+      <div class="kpi-number" style="color:var(--amber)">0</div>
+      <div class="kpi-label">post pubblicati su Instagram TeeCreAmo</div>
+      <div class="kpi-sub">Account creato, identità ancora da costruire</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(79,138,255,0.1)">🏷️</div>
+      <div class="kpi-number" style="color:var(--blue)">2</div>
+      <div class="kpi-label">brand distinti, 1 strategia unificata</div>
+      <div class="kpi-sub">Segmenti diversi, sinergie da attivare</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(16,185,129,0.1)">🚀</div>
+      <div class="kpi-number" style="color:var(--green)">∞</div>
+      <div class="kpi-label">potenziale di crescita B2B non ancora sfruttato</div>
+      <div class="kpi-sub">Aziende, eventi, squadre — mercato vergine</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── ANALISI BRAND ─── -->
+<section id="analisi">
+  <div class="section-label">Analisi del cliente</div>
+  <h2>Due brand, <span>due opportunità</span></h2>
+  <p class="section-desc">
+    DND Point Store e TeeCreAmo rispondono a mercati diversi ma complementari.
+    La priorità immediata è costruire TeeCreAmo da zero.
+  </p>
+
+  <div class="dual-grid fade-in">
+    <!-- TeeCreAmo -->
+    <div class="brand-card tee">
+      <div>
+        <span class="brand-badge tee">TeeCreAmo</span>
+        <span class="brand-badge priority">⭐ PRIORITÀ</span>
+      </div>
+      <div class="brand-name">TeeCreAmo.it</div>
+      <div class="brand-desc">
+        Abbigliamento con grafiche originali a tema sportivo/tifoso e personalizzazione libera
+        (nome, logo, colori). Target ideale: aziende, eventi aziendali, squadre amatoriali,
+        associazioni. Alta marginalità, ordini B2B di valore elevato.
+      </div>
+      <div class="stat-row">
+        <div class="stat-item"><span class="key">CMS</span> <span class="val ok">Aruba Super Site (limitato)</span></div>
+        <div class="stat-item"><span class="key">Prodotti</span> <span class="val">Maglie, felpe, gadget grafiche custom</span></div>
+        <div class="stat-item"><span class="key">Target</span> <span class="val good">B2B + B2C tifosi</span></div>
+        <div class="stat-item"><span class="key">Instagram</span> <span class="val bad">Account vuoto — 0 post</span></div>
+        <div class="stat-item"><span class="key">Ordini attuali</span> <span class="val bad">Pochissimi — canale non attivo</span></div>
+        <div class="stat-item"><span class="key">Problema tecnico</span> <span class="val bad">1 file per ordine, no preview grafica</span></div>
+        <div class="stat-item"><span class="key">Potenziale</span> <span class="val good">⬆ Molto alto (B2B non sfruttato)</span></div>
+      </div>
+    </div>
+
+    <!-- DND Point Store -->
+    <div class="brand-card dnd">
+      <span class="brand-badge dnd">DND Point Store</span>
+      <div class="brand-name">DND Point Store</div>
+      <div class="brand-desc">
+        Maglie replica licenziate (Serie A, La Liga, Premier League, MotoGP, F1), gadget
+        sportivi e personalizzazione divise per squadre. Canale primario: Amazon.
+        Spedizione gratuita in 24/48h, prezzi competitivi da €19,90.
+      </div>
+      <div class="stat-row">
+        <div class="stat-item"><span class="key">CMS</span> <span class="val ok">WordPress (investimento €20.000)</span></div>
+        <div class="stat-item"><span class="key">Prodotti</span> <span class="val">Maglie replica Serie A, Liga, F1, MotoGP</span></div>
+        <div class="stat-item"><span class="key">Prezzi</span> <span class="val">€19,90 – €43,90</span></div>
+        <div class="stat-item"><span class="key">Amazon</span> <span class="val good">Canale principale e funzionante</span></div>
+        <div class="stat-item"><span class="key">Sito web</span> <span class="val bad">36 ordini in 12 mesi (ROI negativo)</span></div>
+        <div class="stat-item"><span class="key">Social</span> <span class="val bad">Instagram + Facebook — zero engagement</span></div>
+        <div class="stat-item"><span class="key">Priorità</span> <span class="val ok">Fase 2 (mesi 7-12)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analisi di mercato -->
+  <div style="margin-top: 2.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem;" class="fade-in fade-in-delay-1">
+    <div class="section-label" style="margin-bottom:0.5rem">Contesto di mercato</div>
+    <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.2rem; margin-bottom:1rem; font-weight:700">Il mercato in cui operano è in forte crescita</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem;">
+      <div style="padding:1rem; background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.2); border-radius:12px;">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--green); font-family:'Space Grotesk',sans-serif;">+12% YoY</div>
+        <div style="font-size:0.82rem; color:var(--muted2); margin-top:0.25rem;">Crescita mercato abbigliamento personalizzato Europa</div>
+      </div>
+      <div style="padding:1rem; background:rgba(79,138,255,0.06); border:1px solid rgba(79,138,255,0.2); border-radius:12px;">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--blue); font-family:'Space Grotesk',sans-serif;">€4,2 Mld</div>
+        <div style="font-size:0.82rem; color:var(--muted2); margin-top:0.25rem;">Mercato print-on-demand e merchandise sportivo in Italia</div>
+      </div>
+      <div style="padding:1rem; background:rgba(139,92,246,0.06); border:1px solid rgba(139,92,246,0.2); border-radius:12px;">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--purple); font-family:'Space Grotesk',sans-serif;">B2B</div>
+        <div style="font-size:0.82rem; color:var(--muted2); margin-top:0.25rem;">Segmento aziendale praticamente non presidiato dai competitor locali</div>
+      </div>
+      <div style="padding:1rem; background:rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.2); border-radius:12px;">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--amber); font-family:'Space Grotesk',sans-serif;">AI + Social</div>
+        <div style="font-size:0.82rem; color:var(--muted2); margin-top:0.25rem;">Contenuti AI permettono di produrre materiali visual senza dipendere dal tempo di Lina</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── SWOT ─── -->
+<section id="swot">
+  <div class="section-label">Analisi strategica</div>
+  <h2>Analisi <span>SWOT completa</span></h2>
+  <p class="section-desc">
+    Un quadro onesto di dove siete oggi — punti di forza da valorizzare,
+    debolezze da correggere, opportunità da cogliere, minacce da anticipare.
+  </p>
+
+  <div class="swot-grid fade-in">
+    <div class="swot-cell swot-s">
+      <h3>💪 Punti di Forza</h3>
+      <ul>
+        <li>Qualità del prodotto alta e riconosciuta dai clienti</li>
+        <li>Velocità di consegna (24/48h) — forte vantaggio competitivo</li>
+        <li>Professionalità e affidabilità operativa</li>
+        <li>Amazon già attivo come canale di vendita primario</li>
+        <li>Doppio brand: due segmenti di mercato coperti</li>
+        <li>Maglie replica DND con licenze ufficiali (barriera all'ingresso)</li>
+        <li>Capacità produttiva per ordini B2B</li>
+        <li>Disponibilità a fornire materiale fotografico dei prodotti</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-w">
+      <h3>⚠️ Debolezze</h3>
+      <ul>
+        <li>TeeCreAmo su piattaforma Aruba con gravi limitazioni tecniche</li>
+        <li>1 solo file caricabile per ordine (no gestione multi-grafica)</li>
+        <li>Nessuna anteprima grafica per il cliente (esperienza UX povera)</li>
+        <li>Zero presenza social TeeCreAmo (partenza da zero)</li>
+        <li>DND: 36 ordini in 12 mesi nonostante €20k investiti nel sito</li>
+        <li>Lina non ha tempo per gestire i social autonomamente</li>
+        <li>Nessuna strategia DEM strutturata — storia di invii sporadici</li>
+        <li>Dipendenza totale da Amazon (rischio di concentrazione)</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-o">
+      <h3>🚀 Opportunità</h3>
+      <ul>
+        <li>Mercato B2B aziendale quasi completamente non presidiato localmente</li>
+        <li>AI generativa: produzione contenuti social senza caricare Lina</li>
+        <li>Google ADS: parole chiave transazionali ad alta intenzione d'acquisto</li>
+        <li>DEM verso club sportivi, aziende e organizzatori eventi</li>
+        <li><strong style="color:var(--green)">🏆 Mondiali di Calcio 2026 — ORA:</strong> opportunità immediata e irripetibile. Maglie e gadget personalizzati per tifosi di tutte le nazionali, watch party aziendali, eventi di gruppo. L'eliminazione dell'Italia non azzera la domanda</li>
+        <li>Stagionalità prevedibile: inizio campionato, Natale, eventi</li>
+        <li>Possibilità di migrazione a WooCommerce per sbloccare il potenziale</li>
+        <li>Micro-influencer sportivi locali (collaborazioni a basso costo)</li>
+        <li>Reels e TikTok per mostrare il processo produttivo (contenuto virale)</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-t">
+      <h3>🛡️ Minacce</h3>
+      <ul>
+        <li>Concorrenza da grandi piattaforme (Spreadshirt, Mypersonalizer, Vistaprint)</li>
+        <li>Aggiornamenti algoritmi Meta: portata organica in calo continuo</li>
+        <li>Privacy iOS: targeting Meta meno preciso rispetto al passato</li>
+        <li>Amazon: rischio ban account o aumento commissioni senza preavviso</li>
+        <li>Stagionalità estiva — <em>parzialmente mitigata nel 2026 dai Mondiali (giugno–luglio)</em>. Da agosto in poi, focus su B2B e prospecting pre-campionato autunnale</li>
+        <li>Budget ADV limitato rispetto ai competitor nazionali</li>
+        <li>Costi migrazione piattaforma TeeCreAmo non ancora preventivati</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── MONDIALE 2026 URGENCY BOX ─── -->
+<section style="padding: 0 2rem 4rem; max-width: 1100px; margin: 0 auto;">
+  <div style="
+    background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(6,182,212,0.08));
+    border: 1px solid rgba(16,185,129,0.35);
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  " class="fade-in">
+    <div style="position:absolute; top:-30px; right:-20px; font-size:8rem; opacity:0.06; line-height:1; user-select:none;">🏆</div>
+    <div style="display:flex; align-items:flex-start; gap:1.5rem; flex-wrap:wrap;">
+      <div style="flex:1; min-width:260px;">
+        <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); border-radius:100px; padding:0.35rem 1rem; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; color:var(--green); text-transform:uppercase; margin-bottom:1rem;">
+          <span style="width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;display:inline-block;"></span>
+          Opportunità immediata · FIFA World Cup 2026
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:800; line-height:1.2; margin-bottom:0.75rem;">
+          I Mondiali sono in corso <em style="font-style:normal; color:var(--green)">adesso</em> — la finestra si chiude il 19 luglio.
+        </h3>
+        <p style="color:var(--muted2); font-size:0.92rem; line-height:1.7; margin-bottom:1.25rem;">
+          Il Mondiale di Calcio 2026 è una delle più grandi opportunità commerciali del settore sportivo,
+          con cadenza quadriennale. L'eliminazione dell'Italia non azzera la domanda: milioni di tifosi italiani
+          seguono comunque il torneo, e le aziende cercano merchandise e gadget per watch party ed eventi.
+          TeeCreAmo e DND Point Store sono perfettamente posizionati per intercettare questa domanda — ma ogni
+          giorno di inattività è un'occasione persa che non si ripete.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <span style="font-size:0.82rem; padding:0.4rem 0.9rem; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.25); border-radius:100px; color:var(--green); font-weight:600;">🎽 Maglie nazionali personalizzate</span>
+          <span style="font-size:0.82rem; padding:0.4rem 0.9rem; background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.25); border-radius:100px; color:var(--cyan); font-weight:600;">🏢 Watch party aziendali B2B</span>
+          <span style="font-size:0.82rem; padding:0.4rem 0.9rem; background:rgba(79,138,255,0.1); border:1px solid rgba(79,138,255,0.25); border-radius:100px; color:var(--blue); font-weight:600;">📣 Contenuti social ad alto engagement</span>
+          <span style="font-size:0.82rem; padding:0.4rem 0.9rem; background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.25); border-radius:100px; color:var(--purple); font-weight:600;">🎯 ADV su audience calcio internazionale</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.75rem; min-width:180px;">
+        <div style="text-align:center; padding:1.25rem; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2); border-radius:16px;">
+          <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:0.3rem;">Finestra rimasta</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:800; color:var(--green); line-height:1;">~25 giorni</div>
+          <div style="font-size:0.75rem; color:var(--muted2); margin-top:0.25rem;">Finale: 19 luglio 2026</div>
+        </div>
+        <div style="text-align:center; padding:1.25rem; background:rgba(245,158,11,0.07); border:1px solid rgba(245,158,11,0.2); border-radius:16px;">
+          <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:0.3rem;">Prossimo Mondiale</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:800; color:var(--amber); line-height:1;">2030</div>
+          <div style="font-size:0.75rem; color:var(--muted2); margin-top:0.25rem;">4 anni di attesa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROADMAP ─── -->
+<section id="roadmap">
+  <div class="section-label">Piano d'azione</div>
+  <h2>La roadmap <span>a 12 mesi</span></h2>
+  <p class="section-desc">
+    Tre fasi progressive, ciascuna con obiettivi specifici e KPI misurabili.
+    La crescita non è lineare — nei primi 3 mesi si costruisce la base;
+    i risultati concreti arrivano dalla Fase 2 in poi.
+  </p>
+
+  <div class="phases-grid fade-in">
+    <!-- FASE 1 -->
+    <div class="phase-card phase-1">
+      <div class="phase-num">1</div>
+      <div class="phase-badge">Fondamenta</div>
+      <div class="phase-period">Mesi 1 – 3</div>
+      <div class="phase-focus">Costruire la presenza di TeeCreAmo da zero</div>
+      <ul class="phase-actions">
+        <li><span class="dot"></span>Audit completo TeeCreAmo: UX, analytics, SEO baseline</li>
+        <li><span class="dot"></span>Setup identità visiva Instagram TeeCreAmo (bio, highlights, brand kit)</li>
+        <li><span class="dot"></span>Content plan AI-assisted: 3 post/week + stories — senza caricare Lina</li>
+        <li><span class="dot"></span>Installazione Pixel Meta + Google Analytics 4 + tracking conversioni</li>
+        <li><span class="dot"></span>Lancio campagne Meta ADS awareness + traffico al sito</li>
+        <li><span class="dot" style="background:var(--green)"></span><strong>Campagna Mondiali 2026 (urgente):</strong> ADV e contenuti immediati su maglie personalizzate per le nazionali in gara, watch party aziendali e gadget da tifo</li>
+        <li><span class="dot"></span>Keyword research SEO e ottimizzazione pagine chiave</li>
+        <li><span class="dot"></span>Lead magnet B2B: "Richiedi preventivo personalizzato gratuito"</li>
+        <li><span class="dot"></span>Prima DEM di prospecting verso 50-100 club sportivi e aziende target</li>
+      </ul>
+      <div class="phase-kpi">
+        <div class="phase-kpi-label">Obiettivi fine fase</div>
+        <div class="phase-kpi-items">
+          <span class="kpi-chip">500+ follower IG</span>
+          <span class="kpi-chip">15-25 ordini/mese</span>
+          <span class="kpi-chip">CPC &lt; €0,80</span>
+          <span class="kpi-chip">1-2 lead B2B</span>
+          <span class="kpi-chip">Pixel attivo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase-card phase-2">
+      <div class="phase-num">2</div>
+      <div class="phase-badge">Accelerazione</div>
+      <div class="phase-period">Mesi 4 – 6</div>
+      <div class="phase-focus">Generare conversioni misurabili e scalare il B2B</div>
+      <ul class="phase-actions">
+        <li><span class="dot"></span>Ottimizzazione campagne Meta ADS basata sui dati reali della Fase 1</li>
+        <li><span class="dot"></span>Lancio Google ADS: search + shopping su keyword transazionali</li>
+        <li><span class="dot"></span>Retargeting Meta: visitatori sito + Add-to-Cart + Lookalike audiences</li>
+        <li><span class="dot"></span>Lancio Reels mensili (2/mese) con AI e post-produzione su materiali Lina</li>
+        <li><span class="dot"></span>DEM mensile segmentata verso database B2B (aziende, eventi, sport)</li>
+        <li><span class="dot"></span>SEO: blog con contenuti "maglie personalizzate squadra" (3 articoli)</li>
+        <li><span class="dot"></span>Valutazione migrazione TeeCreAmo → WooCommerce (preventivo e piano)</li>
+        <li><span class="dot"></span>Test A/B su landing page TeeCreAmo per aumentare conversion rate</li>
+      </ul>
+      <div class="phase-kpi">
+        <div class="phase-kpi-label">Obiettivi fine fase</div>
+        <div class="phase-kpi-items">
+          <span class="kpi-chip">1.000+ follower IG</span>
+          <span class="kpi-chip">35-50 ordini/mese</span>
+          <span class="kpi-chip">3-6 contratti B2B</span>
+          <span class="kpi-chip">ROAS &gt; 3x</span>
+          <span class="kpi-chip">SEO: 10+ pos. in top 10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase-card phase-3">
+      <div class="phase-num">3</div>
+      <div class="phase-badge">Scala</div>
+      <div class="phase-period">Mesi 7 – 12</div>
+      <div class="phase-focus">Consolidare TeeCreAmo e riattivare DND Point Store</div>
+      <ul class="phase-actions">
+        <li><span class="dot"></span>Scaling budget Meta ADS sulle campagne con ROAS positivo</li>
+        <li><span class="dot"></span>Lancio Google Performance Max per TeeCreAmo</li>
+        <li><span class="dot"></span>Email automation: welcome flow, abbandono carrello, post-acquisto</li>
+        <li><span class="dot"></span>Attivazione piano DND Point Store: SEO, ADS e social management</li>
+        <li><span class="dot"></span>Contenuti stagionali: inizio campionato, eventi, Natale</li>
+        <li><span class="dot"></span>Micro-influencer sportivi locali (1-2 collaborazioni pilota)</li>
+        <li><span class="dot"></span>Ottimizzazione Amazon: A+ content e campagne Sponsored</li>
+        <li><span class="dot"></span>Review strategica completa a 12 mesi con report performance</li>
+      </ul>
+      <div class="phase-kpi">
+        <div class="phase-kpi-label">Obiettivi fine fase</div>
+        <div class="phase-kpi-items">
+          <span class="kpi-chip">2.500+ follower IG</span>
+          <span class="kpi-chip">60-95 ordini/mese</span>
+          <span class="kpi-chip">8-15 contratti B2B</span>
+          <span class="kpi-chip">500+ sessioni SEO/mese</span>
+          <span class="kpi-chip">DND: 20-30 ord/mese</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── BUDGET ADV ─── -->
+<section id="budget">
+  <div class="section-label">Investimento pubblicitario</div>
+  <h2>Budget ADV <span>consigliato per fase</span></h2>
+  <p class="section-desc">
+    Il budget ADV viene pagato direttamente da Lina alla piattaforma (Meta / Google) —
+    non è incluso nella fee di gestione. Questo garantisce massima trasparenza e controllo diretto sulla spesa.
+  </p>
+
+  <div class="fade-in">
+    <table class="budget-table">
+      <thead>
+        <tr>
+          <th>Fase</th>
+          <th>Periodo</th>
+          <th>Meta ADS</th>
+          <th>Google ADS</th>
+          <th>Remarketing</th>
+          <th>Totale mensile</th>
+          <th>Canale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill pill-blue">Fase 1</span></td>
+          <td>Mesi 1–3</td>
+          <td>€350 – €500</td>
+          <td>—</td>
+          <td>Incluso in Meta</td>
+          <td><strong>€350 – €500</strong></td>
+          <td>Meta ADS</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-purple">Fase 2</span></td>
+          <td>Mesi 4–6</td>
+          <td>€350 – €500</td>
+          <td>€250 – €400</td>
+          <td>€100 – €150</td>
+          <td><strong>€700 – €1.050</strong></td>
+          <td>Meta + Google</td>
+        </tr>
+        <tr class="total-row">
+          <td><span class="pill pill-green">Fase 3</span></td>
+          <td>Mesi 7–12</td>
+          <td>€500 – €700</td>
+          <td>€350 – €500</td>
+          <td>€150 – €250</td>
+          <td><strong>€1.000 – €1.450</strong></td>
+          <td>Meta + Google + PMax</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="notice">
+      <span class="icon">ℹ️</span>
+      <div>
+        <strong>Nota importante sul budget ADV:</strong> questi importi sono stime basate su benchmark di settore per il mercato italiano. Il budget ottimale verrà calibrato dopo le prime 4-6 settimane di campagna, analizzando CPC effettivo, CTR e costo per conversione reali. Si consiglia di partire con il budget minimo e scalare progressivamente sulle campagne con ROI positivo.
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem; display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem;">
+      <div style="padding:1.25rem; background:var(--card); border:1px solid var(--border); border-radius:14px; text-align:center;">
+        <div style="font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem; font-weight:600;">Budget totale stimato (12 mesi)</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:1.75rem; font-weight:800; color:var(--blue)">€9.600 – €15.000</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">Pagati direttamente a Meta / Google</div>
+      </div>
+      <div style="padding:1.25rem; background:var(--card); border:1px solid var(--border); border-radius:14px; text-align:center;">
+        <div style="font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem; font-weight:600;">ROAS atteso (da Fase 2)</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:1.75rem; font-weight:800; color:var(--green)">3x – 5x</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">Scenario realistico a regime</div>
+      </div>
+      <div style="padding:1.25rem; background:var(--card); border:1px solid var(--border); border-radius:14px; text-align:center;">
+        <div style="font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem; font-weight:600;">Break-even ADV stimato</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:1.75rem; font-weight:800; color:var(--amber)">Mese 4–5</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">Primo ROAS positivo atteso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── SCENARI ─── -->
+<section id="scenari">
+  <div class="section-label">Proiezioni</div>
+  <h2>Scenari di conversione <span>— proiezione realistica</span></h2>
+  <p class="section-desc">
+    Tre scenari basati su benchmark di settore e su ciò che è concretamente raggiungibile.
+    Lo scenario "Realistico" è quello su cui lavoriamo. Nessuna promessa non mantenibile.
+  </p>
+
+  <div class="scenario-grid fade-in">
+    <div class="scenario-card">
+      <div class="scenario-name conservative">Conservativo</div>
+      <div class="scenario-orders conservative">38</div>
+      <div class="scenario-period">ordini/mese · fine mese 12</div>
+      <div class="scenario-metrics">
+        <div class="scenario-metric"><span class="sk">Mese 3</span><span class="sv">~12 ordini/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Mese 6</span><span class="sv">~22 ordini/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Ricavi B2C M12</span><span class="sv">~€2.000/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Contratti B2B M12</span><span class="sv">2-4/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Follower IG</span><span class="sv">~1.200</span></div>
+      </div>
+    </div>
+
+    <div class="scenario-card recommended">
+      <div class="scenario-name realistic">Realistico ← Obiettivo</div>
+      <div class="scenario-orders realistic">65</div>
+      <div class="scenario-period">ordini/mese · fine mese 12</div>
+      <div class="scenario-metrics">
+        <div class="scenario-metric"><span class="sk">Mese 3</span><span class="sv">~20 ordini/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Mese 6</span><span class="sv">~40 ordini/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Ricavi B2C M12</span><span class="sv">~€3.500/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Contratti B2B M12</span><span class="sv">5-10/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Follower IG</span><span class="sv">~2.500</span></div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-name optimistic">Ottimistico</div>
+      <div class="scenario-orders optimistic">95</div>
+      <div class="scenario-period">ordini/mese · fine mese 12</div>
+      <div class="scenario-metrics">
+        <div class="scenario-metric"><span class="sk">Mese 3</span><span class="sv">~30 ordini/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Mese 6</span><span class="sv">~60 ordini/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Ricavi B2C M12</span><span class="sv">~€5.000/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Contratti B2B M12</span><span class="sv">12-18/mese</span></div>
+        <div class="scenario-metric"><span class="sk">Follower IG</span><span class="sv">~5.000+</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-wrapper fade-in fade-in-delay-1">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:0.2rem;">Ordini mensili TeeCreAmo — progressione a 12 mesi</div>
+        <div style="font-size:0.8rem; color:var(--muted)">B2C · Solo sito web (Amazon e B2B non inclusi in questo grafico)</div>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <span style="font-size:0.78rem; color:var(--muted2); display:flex; align-items:center; gap:0.4rem;"><span style="width:20px;height:2px;background:var(--muted2);display:inline-block;border-radius:2px;"></span>Conservativo</span>
+        <span style="font-size:0.78rem; color:var(--blue); display:flex; align-items:center; gap:0.4rem;"><span style="width:20px;height:2px;background:var(--blue);display:inline-block;border-radius:2px;"></span>Realistico</span>
+        <span style="font-size:0.78rem; color:var(--green); display:flex; align-items:center; gap:0.4rem;"><span style="width:20px;height:2px;background:var(--green);display:inline-block;border-radius:2px;"></span>Ottimistico</span>
+      </div>
+    </div>
+    <canvas id="scenarioChart"></canvas>
+  </div>
+
+  <!-- B2B box -->
+  <div style="background: linear-gradient(135deg, rgba(16,185,129,0.07), rgba(6,182,212,0.07)); border: 1px solid rgba(16,185,129,0.2); border-radius:16px; padding:1.75rem; margin-top:1.25rem;" class="fade-in fade-in-delay-2">
+    <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.75rem; color:var(--green)">💼 Il valore reale: i contratti B2B</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem;">
+      <div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.25rem;">Valore medio ordine B2B</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; color:var(--green)">€400 – €1.500</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.25rem;">Target B2B (mese 12, scenario realistico)</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; color:var(--cyan)">5-10 contratti/mese</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.25rem;">Ricavi B2B aggiuntivi stimati/mese</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; color:var(--blue)">€2.000 – €8.000</div>
+      </div>
+    </div>
+    <div style="font-size:0.82rem; color:var(--muted2); margin-top:1rem; line-height:1.6;">
+      Il B2B è il vero moltiplicatore: un solo contratto con un'azienda o un'associazione sportiva vale
+      quanto 10-20 ordini singoli B2C. La DEM e il Google ADS su keyword B2B sono leve fondamentali che attivano
+      questo segmento — praticamente non presidiato dai competitor locali.
+    </div>
+  </div>
+
+  <div class="disclaimer" style="margin-top:1rem;">
+    ⚠️ Questi scenari sono stime basate su benchmark di settore per il mercato italiano dell'abbigliamento personalizzato.
+    Non costituiscono una garanzia di risultato. Le performance effettive dipendono da: qualità dei materiali fotografici forniti,
+    stagionalità, competitività reale del mercato, budget ADV effettivo investito e continuità della strategia.
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── PROPOSTA COMMERCIALE ─── -->
+<section id="proposta">
+  <div class="section-label">Proposta commerciale</div>
+  <h2>Un percorso <span>a tre velocità</span></h2>
+  <p class="section-desc">
+    La proposta non è un pacchetto fisso da prendere o lasciare — è un percorso progressivo.
+    Si parte con il minimo necessario, si misurano i risultati, si scala solo quando i numeri lo confermano.
+  </p>
+
+  <!-- Progression flow -->
+  <div class="fade-in" style="display:flex; align-items:stretch; gap:0; margin-bottom:2.5rem; background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden;">
+    <div style="flex:1; padding:1.25rem 1.5rem; border-right:1px solid var(--border);">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue); margin-bottom:0.4rem;">Stadio 1 · Mesi 1–3</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.25rem;">Pacchetto Lancio</div>
+      <div style="font-size:0.82rem; color:var(--muted2);">Costruiamo le basi, raccogliamo i dati, verifichiamo la risposta del mercato</div>
+    </div>
+    <div style="display:flex; align-items:center; padding:0 0.75rem; color:var(--muted); font-size:1.2rem; flex-shrink:0;">→</div>
+    <div style="flex:1; padding:1.25rem 1.5rem; border-right:1px solid var(--border); background:rgba(79,138,255,0.04);">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--purple); margin-bottom:0.4rem;">Stadio 2 · Mesi 4–6</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.25rem;">Pacchetto Crescita</div>
+      <div style="font-size:0.82rem; color:var(--muted2);">Scalare sui canali che funzionano, aggiungere Google ADS, accelerare il B2B</div>
+    </div>
+    <div style="display:flex; align-items:center; padding:0 0.75rem; color:var(--muted); font-size:1.2rem; flex-shrink:0;">→</div>
+    <div style="flex:1; padding:1.25rem 1.5rem;">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:0.4rem;">Stadio 3 · Da Mese 7 · Se i numeri lo confermano</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.25rem;">Pacchetto Dominio</div>
+      <div style="font-size:0.82rem; color:var(--muted2);">Full-service su TeeCreAmo + attivazione DND Point Store</div>
+    </div>
+  </div>
+
+  <div class="pricing-grid fade-in fade-in-delay-1">
+    <!-- LANCIO -->
+    <div class="pricing-card" style="border-color:rgba(79,138,255,0.3);">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue); margin-bottom:0.6rem; display:flex; align-items:center; gap:0.4rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);"></span>Stadio 1 · Mesi 1–3 · Punto di partenza</div>
+      <div class="plan-name">Pacchetto Lancio</div>
+      <div class="plan-desc">Costruiamo le basi, raccogliamo i dati reali, verifichiamo la risposta del mercato prima di scalare</div>
+      <div class="plan-price">
+        <span class="amount">€750</span>
+        <span class="period">/mese</span>
+      </div>
+      <div class="plan-setup">+ €600 setup una tantum</div>
+      <ul class="plan-features">
+        <li><span class="chk chk-yes">✓</span><span>Gestione Instagram TeeCreAmo (3 post/settimana + stories)</span></li>
+        <li><span class="chk chk-yes">✓</span><span>Setup e gestione campagne Meta ADS (budget escluso)</span></li>
+        <li><span class="chk chk-yes">✓</span><span>Installazione Pixel Meta + Google Analytics 4</span></li>
+        <li><span class="chk chk-yes">✓</span><span>Ottimizzazione SEO on-page (3 pagine/mese)</span></li>
+        <li><span class="chk chk-yes">✓</span><span>1 DEM trimestrale di prospecting B2B</span></li>
+        <li><span class="chk chk-yes">✓</span><span>Report mensile KPI con commento strategico</span></li>
+        <li><span class="chk chk-yes">✓</span><span>Assistenza WhatsApp entro 24h (giorni lavorativi)</span></li>
+      </ul>
+      <div class="plan-adv">
+        <strong>Budget ADV da sostenere separatamente</strong>
+        Consigliato: €350 – €500/mese · Pagato direttamente a Meta
+      </div>
+    </div>
+
+    <!-- CRESCITA -->
+    <div class="pricing-card featured">
+      <div class="featured-badge">Upgrade · Mesi 4–6</div>
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--purple); margin-bottom:0.6rem; display:flex; align-items:center; gap:0.4rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--purple);"></span>Stadio 2 · Mesi 4–6 · Accelerazione</div>
+      <div class="plan-name">Pacchetto Crescita</div>
+      <div class="plan-desc">Si attiva quando i dati della Fase 1 confermano la direzione — o subito, per chi vuole bruciare le tappe</div>
+      <div class="plan-price">
+        <span class="amount" style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">€1.250</span>
+        <span class="period">/mese</span>
+      </div>
+      <div class="plan-setup">+ €600 setup una tantum</div>
+      <ul class="plan-features">
+        <li><span class="chk chk-yes">✓</span><span>Tutto del pacchetto Lancio</span></li>
+        <li><span class="chk chk-plus">+</span><span>2 Reels/mese AI-assisted (con materiale fornito da Lina)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Gestione Google ADS search + Shopping (budget escluso)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Retargeting e Lookalike audiences avanzate</span></li>
+        <li><span class="chk chk-plus">+</span><span>DEM mensile segmentata (B2B aziende + B2C tifosi)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Ottimizzazione SEO on-page (5 pagine/mese)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Consulenza strategica mensile (45 min video call)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Report KPI bisettimanale con dati e azioni correttive</span></li>
+      </ul>
+      <div class="plan-adv">
+        <strong>Budget ADV da sostenere separatamente</strong>
+        Consigliato: €700 – €1.050/mese · Meta + Google · Pagato direttamente
+      </div>
+    </div>
+
+    <!-- DOMINIO -->
+    <div class="pricing-card">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:0.6rem; display:flex; align-items:center; gap:0.4rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);"></span>Stadio 3 · Da Mese 7 · Solo se i risultati lo confermano</div>
+      <div class="plan-name">Pacchetto Dominio</div>
+      <div class="plan-desc">Full-service su TeeCreAmo + attivazione DND Point Store — si valuta insieme a mese 6 sulla base dei numeri reali</div>
+      <div class="plan-price">
+        <span class="amount">€1.950</span>
+        <span class="period">/mese</span>
+      </div>
+      <div class="plan-setup">+ €800 setup una tantum</div>
+      <ul class="plan-features">
+        <li><span class="chk chk-yes">✓</span><span>Tutto del pacchetto Crescita</span></li>
+        <li><span class="chk chk-plus">+</span><span>4 Reels/mese + contenuti AI avanzati (grafiche, video)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Gestione social TeeCreAmo + DND Point Store (da mese 7)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Google Performance Max campaigns</span></li>
+        <li><span class="chk chk-plus">+</span><span>Email automation flows (welcome, carrello abbandonato)</span></li>
+        <li><span class="chk chk-plus">+</span><span>2 articoli SEO/mese (blog content strategico)</span></li>
+        <li><span class="chk chk-plus">+</span><span>Outreach micro-influencer sportivi (da mese 7)</span></li>
+        <li><span class="chk chk-plus">+</span><span>2 video call strategiche/mese</span></li>
+      </ul>
+      <div class="plan-adv">
+        <strong>Budget ADV da sostenere separatamente</strong>
+        Consigliato: €1.000 – €1.450/mese · Meta + Google + PMax · Pagato direttamente
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTE COMMERCIALI -->
+  <div class="pricing-note fade-in fade-in-delay-1">
+    <div class="notice">
+      <span class="icon">📌</span>
+      <div>
+        <strong>Budget ADV — pagamento diretto alla piattaforma:</strong> il budget pubblicitario (Meta ADS / Google ADS) è sempre pagato direttamente da Lina alla piattaforma, tramite la propria carta di credito o PayPal. Non transita mai tramite Lancio Marketing. Questo garantisce piena trasparenza, controllo diretto e nessun ricarico.
+      </div>
+    </div>
+    <div class="notice" style="background:rgba(16,185,129,0.05); border-color:rgba(16,185,129,0.2);">
+      <span class="icon">🤝</span>
+      <div>
+        <strong>Contratto mensile — nessun vincolo pluriennale:</strong> il servizio si rinnova mese per mese con preavviso di 30 giorni. La proposta è negoziabile in base alle esigenze specifiche e al budget disponibile. Il pacchetto può essere modificato nel corso del rapporto al crescere dei risultati.
+      </div>
+    </div>
+    <div class="notice" style="background:rgba(245,158,11,0.05); border-color:rgba(245,158,11,0.2);">
+      <span class="icon">⚡</span>
+      <div>
+        <strong>Migrazione TeeCreAmo → WooCommerce:</strong> non inclusa nei pacchetti. Se Lina decide di migrare il sito per sbloccare le limitazioni tecniche di Aruba (preview grafica, multi-file, UX migliorata), verrà presentato un preventivo separato dedicato. Stima orientativa: €1.500 – €2.500 una tantum.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── RISCHI ─── -->
+<section id="rischi">
+  <div class="section-label">Gestione del rischio</div>
+  <h2>Rischi previsti <span>e come li gestiamo</span></h2>
+  <p class="section-desc">
+    Ogni progetto di marketing porta con sé variabili fuori controllo. Li identifichiamo
+    in anticipo e prevediamo una risposta concreta per ciascuno.
+  </p>
+
+  <div class="risk-grid fade-in">
+    <div class="risk-card">
+      <div class="risk-icon">🔧</div>
+      <div class="risk-body">
+        <span class="risk-level risk-high">Alto</span>
+        <div class="risk-title">Limitazioni tecniche Aruba (TeeCreAmo)</div>
+        <div class="risk-desc">La piattaforma attuale blocca funzionalità critiche per l'ecommerce: 1 file per ordine, nessuna preview del prodotto. Questo compromette l'esperienza utente e il tasso di conversione.</div>
+        <div class="risk-mit">Valutazione migrazione a WooCommerce prevista in Fase 2 (mese 4-6) con preventivo dedicato.</div>
+      </div>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-icon">📱</div>
+      <div class="risk-body">
+        <span class="risk-level risk-high">Alto</span>
+        <div class="risk-title">Carenza di contenuti visual da Lina</div>
+        <div class="risk-desc">Se Lina non riesce a fornire foto prodotto regolari, la qualità dei contenuti social si abbassa drasticamente e le campagne ADV perdono efficacia.</div>
+        <div class="risk-mit">Piano di contenuti AI-assisted: grafiche, mockup e video generati con intelligenza artificiale per ridurre la dipendenza da shooting fotografici frequenti.</div>
+      </div>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-icon">📉</div>
+      <div class="risk-body">
+        <span class="risk-level risk-med">Medio</span>
+        <div class="risk-title">Targeting Meta meno preciso (iOS Privacy)</div>
+        <div class="risk-desc">Le restrizioni Apple ATT riducono la precisione del pixel Meta. Il costo per acquisizione potrebbe essere più alto del previsto nelle prime settimane.</div>
+        <div class="risk-mit">Utilizzo di Conversion API (server-side), focus su campagne broad + lookalike, e parallelo su Google ADS per diversificare i canali.</div>
+      </div>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-icon">🏪</div>
+      <div class="risk-body">
+        <span class="risk-level risk-med">Medio</span>
+        <div class="risk-title">Dipendenza da Amazon per DND</div>
+        <div class="risk-desc">Amazon è il canale principale per DND. Una policy change, un ban dell'account o un aumento delle commissioni potrebbe azzerare questo ricavo senza preavviso.</div>
+        <div class="risk-mit">Fase 3 include la costruzione di un canale diretto (sito + SEO + ADS) per ridurre progressivamente la dipendenza da Amazon.</div>
+      </div>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-icon">📅</div>
+      <div class="risk-body">
+        <span class="risk-level risk-low">Basso (2026)</span>
+        <div class="risk-title">Stagionalità estiva — mitigata dai Mondiali 2026</div>
+        <div class="risk-desc">Il mercato sportivo è normalmente stagionale in estate. Nel 2026 però i Mondiali di Calcio (giugno–luglio) rappresentano un'eccezione significativa che compensa il calo tipico del periodo. Da agosto in avanti il rischio torna rilevante.</div>
+        <div class="risk-mit">Sfruttare subito la finestra Mondiale (si chiude il 19 luglio). Da agosto: ridurre ADV B2C e investire in prospecting B2B e contenuti organici in preparazione alla stagione autunnale.</div>
+      </div>
+    </div>
+
+    <div class="risk-card">
+      <div class="risk-icon">🎯</div>
+      <div class="risk-body">
+        <span class="risk-level risk-low">Basso</span>
+        <div class="risk-title">Concorrenza da piattaforme nazionali</div>
+        <div class="risk-desc">Player come Spreadshirt, Mypersonalizer o Vistaprint hanno budget molto più alti. Il posizionamento diretto su keyword generiche è difficile da scalare.</div>
+        <div class="risk-mit">Strategia di nicchia: focus su keyword a coda lunga, personalizzazione avanzata e B2B locale dove i grandi player non sono competitivi per prossimità e velocità.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── PROSSIMI PASSI ─── -->
+<section id="prossimi">
+  <div class="section-label">Come iniziare</div>
+  <h2>Il percorso <span>consigliato</span></h2>
+  <p class="section-desc">
+    Nessun impegno a lungo termine, nessun salto nel buio. Si parte con il passo giusto,
+    si misurano i risultati ogni mese, e si scala solo quando i numeri lo confermano.
+  </p>
+
+  <div class="steps-grid fade-in">
+    <div class="step-card" style="border-color:rgba(79,138,255,0.25);">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin-bottom:0.5rem;">Mesi 1–3</div>
+      <div class="step-num" style="-webkit-text-fill-color:unset; background:unset; color:var(--blue);">01</div>
+      <div class="step-title">Si parte con Lancio</div>
+      <div class="step-desc">
+        Costruiamo la presenza di TeeCreAmo, installiamo il tracking, lanciamo le prime campagne Meta ADS e sfruttiamo la finestra dei Mondiali. Raccogliamo dati reali sul mercato con il minimo investimento.
+      </div>
+    </div>
+    <div class="step-card" style="border-color:rgba(139,92,246,0.25);">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple); margin-bottom:0.5rem;">Mesi 4–6</div>
+      <div class="step-num" style="-webkit-text-fill-color:unset; background:unset; color:var(--purple);">02</div>
+      <div class="step-title">Upgrade a Crescita</div>
+      <div class="step-desc">
+        A mese 3 facciamo insieme la review dei dati. Se i numeri lo confermano — e li confermano quasi sempre — attiviamo Google ADS, i Reels, la DEM mensile e scaliamo il budget ADV sui canali che hanno già dimostrato di funzionare.
+      </div>
+    </div>
+    <div class="step-card" style="border-color:rgba(16,185,129,0.25);">
+      <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--green); margin-bottom:0.5rem;">Da Mese 7 · Solo se ha senso</div>
+      <div class="step-num" style="-webkit-text-fill-color:unset; background:unset; color:var(--green);">03</div>
+      <div class="step-title">Valutiamo Dominio</div>
+      <div class="step-desc">
+        A mese 6 valutiamo insieme i risultati. Se TeeCreAmo è a regime e i margini lo supportano, attiviamo il piano completo: DND Point Store, full social management, email automation e micro-influencer. Nessun obbligo — la decisione è tua.
+      </div>
+    </div>
+  </div>
+
+  <!-- DUAL CTA -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:2rem;" class="fade-in fade-in-delay-1">
+    <!-- Percorso progressivo -->
+    <div style="background:linear-gradient(135deg, rgba(79,138,255,0.08), rgba(139,92,246,0.08)); border:1px solid rgba(79,138,255,0.25); border-radius:20px; padding:2rem; text-align:center;">
+      <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue); margin-bottom:0.75rem;">Percorso consigliato</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">Partiamo con Lancio</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:800; color:var(--blue); margin-bottom:0.25rem;">€750<span style="font-size:1rem; font-weight:400; color:var(--muted2);">/mese</span></div>
+      <div style="font-size:0.8rem; color:var(--muted2); margin-bottom:1.25rem;">+ €600 setup una tantum · Contratto mensile</div>
+      <div style="font-size:0.85rem; color:var(--muted2); line-height:1.6;">
+        Basso rischio, dati reali, upgrade naturale a mese 4 quando i risultati arrivano.
+      </div>
+    </div>
+    <!-- Fast track -->
+    <div style="background:linear-gradient(135deg, rgba(139,92,246,0.08), rgba(16,185,129,0.06)); border:1px solid rgba(139,92,246,0.3); border-radius:20px; padding:2rem; text-align:center; position:relative; overflow:hidden;">
+      <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;padding:0.3rem 1rem;border-radius:0 0 10px 10px;text-transform:uppercase;white-space:nowrap;">Fast Track · Risultati più rapidi</div>
+      <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--purple); margin-bottom:0.75rem; margin-top:0.5rem;">Alternativa boost</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">Parti subito con Crescita</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:800; color:var(--purple); margin-bottom:0.25rem;">€1.250<span style="font-size:1rem; font-weight:400; color:var(--muted2);">/mese</span></div>
+      <div style="font-size:0.8rem; color:var(--muted2); margin-bottom:1.25rem;">+ €600 setup una tantum · Contratto mensile</div>
+      <div style="font-size:0.85rem; color:var(--muted2); line-height:1.6;">
+        Per chi vuole bruciare le tappe e avere tutti gli strumenti attivi da subito — Meta + Google + Reels + DEM.
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box fade-in fade-in-delay-2" style="margin-top:1.5rem;">
+    <h3>Hai una produzione di qualità — manca solo la strategia giusta.</h3>
+    <p>
+      Qualità, velocità e professionalità: sono le tue parole, e sono esattamente quelle che il mercato cerca.
+      Iniziamo a farglielo sapere.
+    </p>
+    <div class="contact-info">
+      <div class="contact-chip">📧 andrea@andrealancione.it</div>
+      <div class="contact-chip">📞 329 6083327</div>
+      <div class="contact-chip">🌐 andrealancione.it</div>
+      <div class="contact-chip">📍 Saronno (VA), Italia</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq" style="padding: 6rem 2rem; max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">Domande frequenti</div>
+  <h2>Le domande che <span>probabilmente stai già facendo</span></h2>
+  <p class="section-desc">
+    Risposte dirette alle preoccupazioni più comuni — senza giri di parole.
+  </p>
+
+  <div class="fade-in" style="display:flex; flex-direction:column; gap:1rem; max-width:820px;">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>Ho già pagato €20.000 per un sito che non ha funzionato. Come faccio a fidarmi di un'altra agenzia?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        È la domanda più legittima che puoi fare, e merita una risposta onesta. Il problema del sito DND non era il sito in sé — era l'assenza di traffico qualificato verso di esso. Un sito senza marketing è una vetrina in un vicolo chiuso. Quello che proponiamo qui è diverso per struttura: partiamo con un budget di ingresso basso (€750/mese), con obiettivi misurabili già dal primo mese e un contratto mensile senza vincoli. Se a mese 3 i dati non mostrano una direzione positiva, sei libera di fermarti. Non chiediamo fiducia cieca — chiediamo di valutare i numeri insieme.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>Quanto tempo prima di vedere i primi risultati concreti?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Dipende da cosa intendiamo per "risultati". I primi segnali — clic, sessioni sul sito, follower, interazioni — arrivano nelle prime 2–3 settimane. I primi ordini reali dal sito solitamente emergono tra la settimana 3 e il mese 2, con campagne ADV attive. Un volume stabile e crescente si costruisce tra il mese 3 e il mese 6. È per questo che il percorso è strutturato in fasi: i primi 3 mesi servono a costruire la base e raccogliere dati — non è realistico aspettarsi volumi significativi prima.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>Non ho tempo per seguire i social. Devo comunque fare qualcosa io?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Il tuo unico impegno è fornire foto dei prodotti — che hai già detto di avere — e rispondere ai messaggi e commenti dei clienti (quella parte non può essere delegata, perché sei tu il volto del brand). Tutto il resto — contenuti, grafiche, copy, scheduling, campagne, report — è gestito da noi. Usiamo AI generativa per produrre grafiche e video quando non ci sono scatti disponibili, riducendo al minimo la dipendenza dai tuoi tempi.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>Perché partire da TeeCreAmo e non migliorare prima il sito DND, che già esiste?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        DND ha già un canale che funziona: Amazon. Il sito WordPress non converte, ma non è perché il sito sia sbagliato — è perché non riceve traffico profilato. Intervenire su DND senza prima avere una macchina marketing ben rodata sarebbe mettere il carro davanti ai buoi. TeeCreAmo invece parte da zero su tutti i fronti: possiamo costruire la strategia giusta fin dall'inizio, senza ereditare scelte già fatte. I risultati che otteniamo con TeeCreAmo diventano il modello da replicare su DND nella Fase 3 — più velocemente e con meno sprechi.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>Posso fermarmi quando voglio o sono vincolata a un contratto lungo?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Il contratto è mensile con preavviso di 30 giorni. Nessun vincolo pluriennale, nessuna penale. Detto questo, il marketing digitale ha bisogno di tempo per produrre risultati: interrompere al mese 1 o 2 è come smettere di innaffiare una pianta appena piantata. Il percorso a tre fasi è pensato proprio per darti la flessibilità di valutare a ogni step — e per farti sentire sicura di continuare perché i dati parlano chiaro.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>Il budget pubblicitario è garantito che porti ordini?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Nessuna agenzia seria può garantire un numero di ordini — chiunque lo facesse ti starebbe mentendo. Quello che garantiamo è la gestione professionale del budget, la trasparenza totale sui dati (hai accesso diretto alle piattaforme ADV in ogni momento) e l'ottimizzazione continua delle campagne. Iniziamo con budget contenuti proprio per validare cosa funziona prima di scalare — è il modo più responsabile di gestire la tua spesa pubblicitaria.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background 0.2s;
+  }
+  .faq-q:hover { background: var(--card-hover); }
+  .faq-icon {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--blue);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    line-height: 1;
+    min-width: 20px;
+    text-align: center;
+  }
+  .faq-icon.rotated { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    padding: 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted2);
+    line-height: 1.75;
+  }
+  .faq-a.open {
+    max-height: 400px;
+    padding: 0 1.5rem 1.25rem;
+  }
+  .faq-item:has(.faq-a.open) {
+    border-color: rgba(79,138,255,0.3);
+  }
+</style>
+
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(function(a) {
+      a.classList.remove('open');
+      a.previousElementSibling.querySelector('.faq-icon').classList.remove('rotated');
+    });
+    if (!isOpen) {
+      answer.classList.add('open');
+      icon.classList.add('rotated');
+    }
+  }
+</script>
+
+<div class="divider sep"></div>
+
+<!-- ─── CHI SIAMO ─── -->
+<section id="about" style="padding: 6rem 2rem; max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">Perché Lancio Marketing</div>
+  <h2>Chi c'è <span>dietro questa proposta</span></h2>
+  <p class="section-desc">
+    Prima di affidarti a qualcuno, hai il diritto di sapere con chi hai a che fare.
+    Ecco numeri reali, non promesse.
+  </p>
+
+  <!-- Stat cards -->
+  <div class="fade-in" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-bottom:2rem;">
+    <div class="kpi-card" style="text-align:center;">
+      <div class="kpi-icon" style="background:rgba(79,138,255,0.1); margin:0 auto 0.75rem;">📅</div>
+      <div class="kpi-number" style="color:var(--blue);">10+</div>
+      <div class="kpi-label">anni di esperienza diretta in digital marketing</div>
+    </div>
+    <div class="kpi-card" style="text-align:center;">
+      <div class="kpi-icon" style="background:rgba(139,92,246,0.1); margin:0 auto 0.75rem;">🏅</div>
+      <div class="kpi-number" style="color:var(--purple);">13+</div>
+      <div class="kpi-label">certificazioni internazionali ottenute</div>
+    </div>
+    <div class="kpi-card" style="text-align:center;">
+      <div class="kpi-icon" style="background:rgba(16,185,129,0.1); margin:0 auto 0.75rem;">🤝</div>
+      <div class="kpi-number" style="color:var(--green);">200+</div>
+      <div class="kpi-label">clienti seguiti tra PMI, professionisti e brand</div>
+    </div>
+    <div class="kpi-card" style="text-align:center;">
+      <div class="kpi-icon" style="background:rgba(245,158,11,0.1); margin:0 auto 0.75rem;">📈</div>
+      <div class="kpi-number" style="color:var(--amber);">5.99x</div>
+      <div class="kpi-label">ROAS ottenuto su campagna Meta recente (2026)</div>
+    </div>
+  </div>
+
+  <!-- Case studies -->
+  <div class="fade-in fade-in-delay-1" style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:2.5rem;">
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; border-left:3px solid var(--blue);">
+      <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue); margin-bottom:0.75rem;">Caso reale · Consulente strategico · 2026</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:0.75rem; line-height:1.3;">Webinar + funnel: 11 contratti da €2.200 di budget Meta</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.75rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem;"><span style="color:var(--muted2);">Iscritti generati</span><strong>900+</strong></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem;"><span style="color:var(--muted2);">Contratti chiusi dal marketing</span><strong>6 su 11 totali</strong></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem;"><span style="color:var(--muted2);">Budget Meta investito</span><strong>€2.203</strong></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem;"><span style="color:var(--muted2);">ROAS</span><strong style="color:var(--green);">5.99x</strong></div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted); font-style:italic;">Gestione completa: sito WordPress, social, Meta ADS, Google ADS, email funnel</div>
+    </div>
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; border-left:3px solid var(--green);">
+      <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:0.75rem;">Caso reale · Settore industriale</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:0.75rem; line-height:1.3;">+40% di fatturato tramite sito e ottimizzazione Google</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.75rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem;"><span style="color:var(--muted2);">Crescita fatturato</span><strong style="color:var(--green);">+40%</strong></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem;"><span style="color:var(--muted2);">Canali attivati</span><strong>Sito + Google ADS + SEO</strong></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem;"><span style="color:var(--muted2);">Tipo di progetto</span><strong>Strategia completa</strong></div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted); font-style:italic;">Dalla strategia all'esecuzione: un unico referente, zero dispersione</div>
+    </div>
+  </div>
+
+  <!-- Brand statement -->
+  <div class="fade-in fade-in-delay-2" style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; margin-bottom:3rem; display:flex; gap:1.5rem; align-items:flex-start; flex-wrap:wrap;">
+    <div style="font-size:2.5rem; flex-shrink:0;">👤</div>
+    <div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:0.5rem;">Andrea Lancione · Fondatore di Lancio Marketing</div>
+      <div style="font-size:0.88rem; color:var(--muted2); line-height:1.75;">
+        Lavoro con PMI, professionisti e brand da oltre 10 anni. Non gestisco solo campagne — costruisco ecosistemi di marketing completi: sito, contenuti, ADV, SEO, email. Il mio approccio è consulenziale prima che esecutivo: se una cosa non ha senso strategico, te lo dico prima di fartela pagare. Ogni cliente ha accesso diretto a tutti i dati in ogni momento — nessuna scatola nera, nessun numero gonfiato.
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp CTA finale -->
+  <div class="fade-in fade-in-delay-2" style="background:linear-gradient(135deg, rgba(16,185,129,0.1), rgba(6,182,212,0.07)); border:1px solid rgba(16,185,129,0.3); border-radius:24px; padding:3rem 2rem; text-align:center; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-20px; right:-20px; font-size:8rem; opacity:0.05; line-height:1; user-select:none;">🏆</div>
+
+    <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); border-radius:100px; padding:0.4rem 1rem; font-size:0.75rem; font-weight:700; color:#f87171; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem;">
+      <span style="width:7px;height:7px;background:#f87171;border-radius:50%;animation:pulse 1.5s infinite;display:inline-block;"></span>
+      Mondiali in corso · Finestra aperta fino al 19 luglio
+    </div>
+
+    <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.75rem; font-weight:800; margin-bottom:0.75rem; line-height:1.2;">
+      Iniziamo questa settimana.
+    </h3>
+    <p style="color:var(--muted2); font-size:0.95rem; max-width:500px; margin:0 auto 2rem; line-height:1.7;">
+      Ogni giorno di attesa è un giorno dei Mondiali perso. Se partiamo adesso,
+      possiamo ancora sfruttare le ultime settimane del torneo più seguito al mondo —
+      e costruire da subito la base per i mesi successivi.
+    </p>
+
+    <a href="https://wa.me/393296083327?text=Ciao%20Andrea%2C%20ho%20visto%20la%20tua%20proposta%20per%20TeeCreAmo.%20Vorrei%20saperne%20di%20pi%C3%B9." style="display:inline-flex; align-items:center; gap:0.75rem; background:linear-gradient(135deg,#25d366,#128c7e); color:#fff; text-decoration:none; padding:1rem 2rem; border-radius:100px; font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.02em; margin-bottom:1.5rem; box-shadow:0 8px 30px rgba(37,211,102,0.3); transition:transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 40px rgba(37,211,102,0.4)'" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 30px rgba(37,211,102,0.3)'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Scrivimi su WhatsApp
+    </a>
+
+    <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center;">
+      <div class="contact-chip">📞 329 6083327</div>
+      <div class="contact-chip">📧 andrea@andrealancione.it</div>
+      <div class="contact-chip">🌐 andrealancione.it</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider sep"></div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">LANCIO MARKETING</div>
+  <div class="footer-sub">Agenzia di Digital Marketing · Saronno (VA), Italia</div>
+  <div class="footer-meta">
+    <span>Documento preparato per: Lina D'Anolfo — DND Point Store / TeeCreAmo</span>
+    <span>Giugno 2026</span>
+    <span>Riservato e confidenziale</span>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ─── -->
+<script>
+  // ── Scroll Fade Animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Chart: Scenario Conversioni ──
+  const ctx = document.getElementById('scenarioChart').getContext('2d');
+
+  const labels = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Conservativo',
+          data: [3, 6, 12, 15, 18, 22, 25, 28, 30, 33, 35, 38],
+          borderColor: '#64748b',
+          backgroundColor: 'rgba(100,116,139,0.08)',
+          borderWidth: 2,
+          tension: 0.4,
+          pointRadius: 4,
+          pointBackgroundColor: '#64748b',
+          fill: true
+        },
+        {
+          label: 'Realistico',
+          data: [5, 10, 20, 27, 33, 40, 47, 52, 55, 59, 63, 65],
+          borderColor: '#4f8aff',
+          backgroundColor: 'rgba(79,138,255,0.08)',
+          borderWidth: 2.5,
+          tension: 0.4,
+          pointRadius: 5,
+          pointBackgroundColor: '#4f8aff',
+          fill: true
+        },
+        {
+          label: 'Ottimistico',
+          data: [8, 16, 30, 40, 50, 60, 68, 75, 80, 85, 90, 95],
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.08)',
+          borderWidth: 2,
+          tension: 0.4,
+          pointRadius: 4,
+          pointBackgroundColor: '#10b981',
+          fill: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          backgroundColor: 'rgba(8,9,32,0.95)',
+          borderColor: 'rgba(255,255,255,0.1)',
+          borderWidth: 1,
+          titleColor: '#f1f5f9',
+          bodyColor: '#94a3b8',
+          padding: 12,
+          callbacks: {
+            label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y} ordini/mese`
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#64748b', font: { family: 'Inter', size: 12 } },
+          grid: { color: 'rgba(255,255,255,0.04)' },
+          border: { color: 'rgba(255,255,255,0.06)' }
+        },
+        y: {
+          ticks: {
+            color: '#64748b',
+            font: { family: 'Inter', size: 12 },
+            callback: (v) => v + ' ord'
+          },
+          grid: { color: 'rgba(255,255,255,0.04)' },
+          border: { color: 'rgba(255,255,255,0.06)' }
+        }
+      }
+    }
+  });
+
+  // ── Animated KPI Counters ──
+  function animateCounter(el, target, duration = 1500) {
+    let start = null;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(ease * target);
+      el.textContent = value === target && target === Infinity ? '∞' : (target === Infinity ? '∞' : value);
+      if (progress < 1 && target !== Infinity) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const kpiObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.kpi-number');
+        nums.forEach(el => {
+          const raw = el.textContent.trim();
+          if (raw === '∞') return;
+          const val = parseInt(raw);
+          if (!isNaN(val)) animateCounter(el, val);
+        });
+        kpiObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.kpi-grid').forEach(g => kpiObserver.observe(g));
+
+  // ── Scroll progress bar (top) ──
+  const progressBar = document.createElement('div');
+  progressBar.style.cssText = 'position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#4f8aff,#8b5cf6);z-index:200;transition:width 0.1s;width:0';
+  document.body.appendChild(progressBar);
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    progressBar.style.width = scrolled + '%';
+  });
+</script>
+</body>
+</html>
